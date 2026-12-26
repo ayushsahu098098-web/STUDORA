@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes | STUDORA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #0d1425;
+            color: white;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #65e6b4;
+        }
+
+        .subtitle {
+            color: #aab5ca;
+        }
+
+        .panel {
+            background: #151d32;
+            border: 1px solid #293653;
+            border-radius: 15px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border-radius: 8px;
+            border: 1px solid #394967;
+            background: #0d1425;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            background: #65e6b4;
+            color: #102033;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .note {
+            border: 1px solid #293653;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .note h3 {
+            color: #65e6b4;
+            margin-top: 0;
+        }
+
+        .note p {
+            color: #c3cce0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .meta {
+            color: #8e9bb5;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .delete {
+            background: #ff647c;
+            color: white;
+        }
+
+        .back {
+            color: #65e6b4;
+            text-decoration: none;
+        }
+
+        .flash {
+            color: #65e6b4;
+        }
+
+        .edit-form {
+            display: none;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 550px) {
+            body {
+                padding: 15px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a class="back" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+    <h1>My Notes 📝</h1>
+    <p class="subtitle">Save your important study notes in one place.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="panel">
+        <h2>➕ Create New Note</h2>
+
+        <form action="{{ url_for('add_note') }}" method="POST">
+
+            <input type="text" name="title"
+                   placeholder="Note title" maxlength="200" required>
+
+            <input type="text" name="subject"
+                   placeholder="Subject (e.g. Mathematics)" maxlength="100">
+
+            <textarea name="content"
+                      placeholder="Write your notes here..."
+                      required></textarea>
+
+            <button type="submit">Save Note</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>📚 Your Saved Notes</h2>
+
+        {% if notes %}
+
+            {% for note in notes %}
+            <div class="note">
+
+                <h3>{{ note.title }}</h3>
+
+                <div class="meta">
+                    Subject: {{ note.subject }} |
+                    Created: {{ note.created_at }}
+                </div>
+
+                <p>{{ note.content }}</p>
+
+                <div class="actions">
+
+                    <button type="button"
+                            onclick="toggleEdit('edit-{{ note.id }}')">
+                        Edit
+                    </button>
+
+                    <form action="{{ url_for('delete_note', note_id=note.id) }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete this note?');">
+                        <button class="delete" type="submit">Delete</button>
+                    </form>
+
+                </div>
+
+                <form id="edit-{{ note.id }}"
+                      class="edit-form"
+                      action="{{ url_for('edit_note', note_id=note.id) }}"
+                      method="POST">
+
+                    <input type="text" name="title"
+                           value="{{ note.title }}" maxlength="200" required>
+
+                    <input type="text" name="subject"
+                           value="{{ note.subject }}" maxlength="100">
+
+                    <textarea name="content" required>{{ note.content }}</textarea>
+
+                    <button type="submit">Update Note</button>
+                </form>
+
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <p class="subtitle">No notes saved yet. Create your first note!</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+    function toggleEdit(id) {
+        const form = document.getElementById(id);
+
+        if (form.style.display === "block") {
+            form.style.display = "none";
+        } else {
+            form.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

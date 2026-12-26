@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Calendar | STUDORA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f5f5fc;
+    font-family: Arial, sans-serif;
+    color: #25233b;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #7564dc;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #7564dc;
+    font-weight: bold;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    margin-bottom: 8px;
+    font-size: 32px;
+}
+
+.heading p {
+    color: #85839a;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.calendar-card,
+.side-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(40, 35, 90, 0.06);
+}
+
+.month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.month-header h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.month-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.month-buttons a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f0edff;
+    color: #7564dc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.weekday {
+    text-align: center;
+    color: #9290a6;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 12px 0;
+}
+
+.day {
+    min-height: 82px;
+    padding: 10px;
+    border-radius: 12px;
+    background: #faf9ff;
+    text-decoration: none;
+    color: #37344e;
+    position: relative;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.day:hover {
+    background: #f0edff;
+    border-color: #b5a9ff;
+}
+
+.day.selected {
+    background: #7564dc;
+    color: white;
+}
+
+.day.today {
+    border-color: #7564dc;
+}
+
+.day.empty {
+    background: transparent;
+    pointer-events: none;
+}
+
+.day-number {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.day-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    background: #7564dc;
+}
+
+.day.selected .dot {
+    background: white;
+}
+
+.dot.event {
+    background: #ed9b58;
+}
+
+.dot.task {
+    background: #54c99b;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    color: #85839a;
+    font-size: 13px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend .dot {
+    margin: 0;
+}
+
+.side-card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.selected-label {
+    color: #8d8aa3;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    margin-top: 25px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.item {
+    background: #f8f7ff;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.item small {
+    color: #89869f;
+}
+
+.item p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: #77748c;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.delete-form {
+    text-align: right;
+    margin-top: 8px;
+}
+
+.delete-button {
+    border: none;
+    background: #ffe9eb;
+    color: #d45c6a;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.empty-text {
+    color: #aaa7ba;
+    font-size: 13px;
+}
+
+.add-form {
+    margin-top: 25px;
+    border-top: 1px solid #eeeaf8;
+    padding-top: 20px;
+}
+
+.add-form h3 {
+    margin-top: 0;
+}
+
+.add-form input,
+.add-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e6e2f3;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-family: inherit;
+    outline: none;
+}
+
+.add-form input:focus,
+.add-form textarea:focus {
+    border-color: #7564dc;
+}
+
+.add-form textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.add-button {
+    background: #7564dc;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.flash {
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #e9fff4;
+    color: #27845c;
+    border-radius: 10px;
+}
+
+@media(max-width: 850px) {
+    body {
+        padding: 15px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-card,
+    .side-card {
+        padding: 17px;
+    }
+
+    .day {
+        min-height: 60px;
+        padding: 7px;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <a href="{{ url_for('dashboard') }}" class="logo">STUDORA.</a>
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Dashboard</a>
+    </div>
+
+    <div class="heading">
+        <h1>My Calendar</h1>
+        <p>Plan your days, manage tasks and remember important events.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="layout">
+
+        <!-- CALENDAR -->
+        <section class="calendar-card">
+
+            <div class="month-header">
+
+                <h2>{{ month_name }} {{ year }}</h2>
+
+                <div class="month-buttons">
+                    <a href="{{ url_for('calendar_page', year=prev_year, month=prev_month, selected=selected_date) }}">‹</a>
+                    <a href="{{ url_for('calendar_page', year=next_year, month=next_month, selected=selected_date) }}">›</a>
+                </div>
+
+            </div>
+
+            <div class="calendar-grid">
+
+                {% for weekday in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] %}
+                    <div class="weekday">{{ weekday }}</div>
+                {% endfor %}
+
+                {% for week in weeks %}
+
+                    {% for day in week %}
+
+                        {% if day == 0 %}
+
+                            <div class="day empty"></div>
+
+                        {% else %}
+
+                            {% set day_date = "%04d-%02d-%02d"|format(year, month, day) %}
+
+                            <a
+                                href="{{ url_for('calendar_page', year=year, month=month, selected=day_date) }}"
+                                class="day
+                                {% if day_date == selected_date %}selected{% endif %}
+                                {% if day_date == today %}today{% endif %}"
+                            >
+
+                                <div class="day-number">{{ day }}</div>
+
+                                <div class="day-dots">
+
+                                    {% if tasks_by_day.get(day) %}
+                                        <span class="dot task"></span>
+                                    {% endif %}
+
+                                    {% if events_by_day.get(day) %}
+                                        <span class="dot event"></span>
+                                    {% endif %}
+
+                                </div>
+
+                            </a>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% endfor %}
+
+            </div>
+
+            <div class="legend">
+                <span><i class="dot task"></i> Tasks</span>
+                <span><i class="dot event"></i> Events</span>
+                <span><i class="dot" style="background:#7564dc"></i> Selected date</span>
+            </div>
+
+        </section>
+
+
+        <!-- SELECTED DATE DETAILS -->
+        <section class="side-card">
+
+            <h2>Day Details</h2>
+
+            <div class="selected-label">
+                {{ selected_date }}
+            </div>
+
+            <div class="section-title">My Tasks</div>
+
+            {% if selected_tasks %}
+
+                {% for task in selected_tasks %}
+
+                    <div class="item">
+
+                        <strong class="{% if task.completed %}completed{% endif %}">
+                            {{ task.title }}
+                        </strong>
+
+                        <small>
+                            {{ task.subject }} · {{ task.priority }} Priority
+                        </small>
+
+                        {% if task.completed %}
+                            <p>Completed</p>
+                        {% else %}
+                            <p>Pending</p>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-text">No tasks scheduled for this date.</p>
+
+            {% endif %}
+
+
+            <div class="section-title">My Events</div>
+
+            {% if selected_events %}
+
+                {% for event in selected_events %}
+
+                    <div class="item">
+
+                        <strong>{{ event.title }}</strong>
+
+                        {% if event.description %}
+                            <p>{{ event.description }}</p>
+                        {% endif %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_calendar_event', event_id=event.id) }}"
+                            class="delete-form"
+                        >
+                            <button type="submit" class="delete-button">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-text">No events added for this date.</p>
+
+            {% endif %}
+
+
+            <!-- ADD EVENT -->
+            <form
+                method="POST"
+                action="{{ url_for('add_calendar_event') }}"
+                class="add-form"
+            >
+
+                <h3>Add New Event</h3>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Event title"
+                    maxlength="200"
+                    required
+                >
+
+                <input
+                    type="date"
+                    name="event_date"
+                    value="{{ selected_date }}"
+                    required
+                >
+
+                <textarea
+                    name="description"
+                    placeholder="Description (optional)"
+                    maxlength="2000"
+                ></textarea>
+
+                <button type="submit" class="add-button">
+                    + Add Event
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+</body>
+</html>

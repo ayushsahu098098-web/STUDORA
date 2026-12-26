@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | STUDORA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+
+    <a href="/" class="auth-logo">STUDORA<span>.</span></a>
+
+    <main class="auth-container">
+        <div class="auth-card">
+
+            <div class="auth-icon">✦</div>
+
+            <p class="welcome">WELCOME BACK</p>
+            <h1>Login to STUDORA</h1>
+
+            <p class="auth-description">
+                Your goals are waiting. Let's continue your journey.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="auth-button">
+                    Login →
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                New to STUDORA?
+                <a href="{{ url_for('register') }}">Create Account</a>
+            </p>
+
+            <a href="/" class="back-home">← Back to home</a>
+
+        </div>
+    </main>
+
+</body>
+</html>

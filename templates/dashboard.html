@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | STUDORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .study-card {
+            position: relative;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .study-card:hover {
+            transform: translateY(-5px);
+            border-color: #65e6b4;
+        }
+
+        .study-card a {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .study-card .card-status {
+            display: inline-block;
+            margin-top: 10px;
+            color: #65e6b4;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .study-card .coming-soon {
+            color: #929db1;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <header class="dashboard-nav">
+
+        <a href="/" class="auth-logo">
+            STUDORA<span>.</span>
+        </a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button type="submit" class="logout-button">
+                Logout ↗
+            </button>
+        </form>
+
+    </header>
+
+    <main class="dashboard-main">
+
+        <p class="welcome">YOUR PERSONAL STUDY SPACE</p>
+
+        <h1>Welcome back, <span>{{ username }}</span>!</h1>
+
+        <p class="dashboard-subtitle">
+            Every small step takes you closer to your goals.
+        </p>
+
+        <section class="dashboard-grid">
+
+            <!-- STUDY TRACKER -->
+            <div class="study-card">
+                <a href="{{ url_for('study') }}">
+                    <div class="study-card-icon">◷</div>
+                    <h2>Study Tracker</h2>
+                    <p>Manually record your daily study hours.</p>
+                    <span class="card-status">Open Tracker →</span>
+                </a>
+            </div>
+
+            <!-- MY TASKS -->
+            <div class="study-card">
+                <a href="{{ url_for('tasks') }}">
+                    <div class="study-card-icon">✓</div>
+                    <h2>My Tasks</h2>
+                    <p>Organize your daily study goals.</p>
+                    <span class="card-status">Open Tasks →</span>
+                </a>
+            </div>
+
+            <!-- MY NOTES -->
+            <div class="study-card">
+                <a href="{{ url_for('notes') }}">
+                    <div class="study-card-icon">▤</div>
+                    <h2>My Notes</h2>
+                    <p>Keep all your important notes together.</p>
+                    <span class="card-status">Open Notes →</span>
+                </a>
+            </div>
+
+            <!-- MY SYLLABUS -->
+            <div class="study-card">
+                <a href="{{ url_for('syllabus') }}">
+                    <div class="study-card-icon">◈</div>
+                    <h2>My Syllabus</h2>
+                    <p>Manage subjects, units and topics.</p>
+                    <span class="card-status">Open Syllabus →</span>
+                </a>
+            </div>
+
+            <!-- LEADERBOARD -->
+            <div class="study-card">
+                <a href="{{ url_for('leaderboard') }}">
+                    <div class="study-card-icon">♛</div>
+                    <h2>Leaderboard</h2>
+                    <p>See your daily and weekly progress with friends.</p>
+                    <span class="card-status">View Analytics →</span>
+                </a>
+            </div>
+
+            <!-- MY CALENDAR -->
+            <div class="study-card">
+                <a href="{{ url_for('calendar_page') }}">
+                    <div class="study-card-icon">▦</div>
+                    <h2>My Calendar</h2>
+                    <p>Manage your dates, tasks and important events.</p>
+                    <span class="card-status">Open Calendar →</span>
+                </a>
+            </div>
+
+            <!-- MY TIMETABLE -->
+            <div class="study-card">
+                <a href="{{ url_for('timetable') }}">
+                    <div class="study-card-icon">📅</div>
+                    <h2>My Timetable</h2>
+                    <p>Plan your weekly study schedule.</p>
+                    <span class="card-status">Open Timetable →</span>
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 STUDORA · Keep growing.
+    </footer>
+
+</body>
+</html>

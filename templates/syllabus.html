@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STUDORA | Syllabus Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-top: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+
+        input:not([type="checkbox"]),
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 220px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        button, .back {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #635bdb;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .back:hover {
+            background: #5048c5;
+        }
+
+        .subject {
+            border-left: 4px solid #635bdb;
+            margin-top: 15px;
+            background: #f8f8ff;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 17px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .subject-header:hover {
+            background: #f0efff;
+        }
+
+        .subject-header h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #635bdb;
+            transition: transform 0.2s ease;
+        }
+
+        .subject.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        .subject-content {
+            display: none;
+            padding: 0 17px 18px;
+        }
+
+        .subject.open .subject-content {
+            display: block;
+        }
+
+        .unit {
+            margin: 15px 0 0 15px;
+            padding: 14px;
+            background: white;
+            border-radius: 9px;
+            border: 1px solid #eee;
+        }
+
+        .topic {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .topic-checkbox {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            cursor: pointer;
+            accent-color: #635bdb;
+        }
+
+        .topic span {
+            line-height: 1.5;
+        }
+
+        .completed {
+            color: #16833b;
+            text-decoration: line-through;
+        }
+
+        .message {
+            color: #635bdb;
+            margin-top: 12px;
+        }
+
+        .help-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .bulk-box {
+            background: #f8f8ff;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .subject-header {
+                padding: 14px;
+            }
+
+            .subject-content {
+                padding: 0 12px 14px;
+            }
+
+            .unit {
+                margin-left: 3px;
+                padding: 10px;
+            }
+
+            .back {
+                padding: 9px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📚 Syllabus Manager</h1>
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            Dashboard
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- ADD SUBJECT -->
+
+    <div class="card">
+
+        <h2>➕ Add New Subject</h2>
+
+        <form method="POST"
+              action="{{ url_for('add_syllabus_subject') }}">
+
+            <input
+                type="text"
+                name="course"
+                placeholder="Course (BCA, B.Tech...)"
+                required
+            >
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Subject Name"
+                required
+            >
+
+            <button type="submit">
+                Add Subject
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- MY SYLLABUS -->
+
+    <div class="card">
+
+        <h2>My Syllabus</h2>
+
+        {% for subject in subjects %}
+
+            <div class="subject">
+
+                <!-- SUBJECT CLICK HEADER -->
+
+                <div class="subject-header"
+                     onclick="toggleSubject(this)">
+
+                    <h3>
+                        📘 {{ subject.course }} — {{ subject.name }}
+                    </h3>
+
+                    <span class="arrow">⌄</span>
+
+                </div>
+
+                <!-- SUBJECT CONTENT -->
+
+                <div class="subject-content">
+
+                    <!-- ADD SINGLE UNIT -->
+
+                    <form method="POST"
+                          action="{{ url_for('add_syllabus_unit') }}">
+
+                        <input
+                            type="hidden"
+                            name="subject_id"
+                            value="{{ subject.id }}"
+                        >
+
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Unit Name"
+                            required
+                        >
+
+                        <button type="submit">
+                            Add Unit
+                        </button>
+
+                    </form>
+
+                    <!-- BULK SYLLABUS UPLOAD -->
+
+                    <div class="bulk-box">
+
+                        <h3>📋 Paste Complete Syllabus</h3>
+
+                        <p class="help-text">
+                            Poora syllabus ek saath paste karo.
+                            UNIT-I, UNIT-II jaise headings zaroor likho.
+                            Topics ko comma ya alag line se separate karo.
+                        </p>
+
+                        <form method="POST"
+                              action="{{ url_for('add_bulk_syllabus') }}">
+
+                            <input
+                                type="hidden"
+                                name="subject_id"
+                                value="{{ subject.id }}"
+                            >
+
+                            <textarea
+                                name="syllabus_text"
+                                placeholder="UNIT-I
+Basic concepts of Programming languages, Programming Domains, Language Evaluation criteria and language categories
+
+UNIT-II
+Fundamentals of C, History and importance of C, Basic structure and execution of C programs"
+                                required
+                            ></textarea>
+
+                            <button type="submit">
+                                Upload Complete Syllabus
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- DISPLAY UNITS -->
+
+                    {% for unit in subject.units %}
+
+                        <div class="unit">
+
+                            <h4>{{ unit.name }}</h4>
+
+                            <!-- ADD SINGLE TOPIC -->
+
+                            <form method="POST"
+                                  action="{{ url_for('add_syllabus_topic') }}">
+
+                                <input
+                                    type="hidden"
+                                    name="unit_id"
+                                    value="{{ unit.id }}"
+                                >
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    placeholder="Topic Name"
+                                    required
+                                >
+
+                                <button type="submit">
+                                    Add Topic
+                                </button>
+
+                            </form>
+
+                            <!-- DISPLAY TOPICS -->
+
+                            {% for topic in unit.topics %}
+
+                                <div class="topic">
+
+                                    <form method="POST"
+                                          action="{{ url_for('toggle_syllabus_topic', topic_id=topic.id) }}">
+
+                                        <input
+                                            type="checkbox"
+                                            class="topic-checkbox"
+                                            {% if topic.completed %}checked{% endif %}
+                                            aria-label="Mark {{ topic.name }} completed"
+                                            onchange="this.form.submit()"
+                                        >
+
+                                    </form>
+
+                                    <span class="{% if topic.completed %}completed{% endif %}">
+                                        {{ topic.name }}
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>No subjects added yet. Start by adding your first subject!</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+
+    function toggleSubject(header) {
+
+        const subject = header.parentElement;
+
+        subject.classList.toggle("open");
+
+    }
+
+</script>
+
+</body>
+</html>

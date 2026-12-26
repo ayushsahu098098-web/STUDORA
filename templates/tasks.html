@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks | STUDORA</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #0d1425;
+            color: #ffffff;
+        }
+
+        .container { max-width: 900px; margin: auto; }
+        h1 { color: #65e6b4; }
+        .subtitle { color: #aab5ca; }
+
+        .panel {
+            background: #151d32;
+            border: 1px solid #293653;
+            border-radius: 15px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #394967;
+            background: #0d1425;
+            color: white;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            background: #65e6b4;
+            color: #102033;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #293653;
+            padding: 17px 0;
+        }
+
+        .task-info { flex: 1; min-width: 180px; }
+        .task-info h3 { margin: 0 0 8px; }
+
+        .task-info p {
+            color: #aab5ca;
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .actions { display: flex; gap: 8px; }
+        .delete { background: #ff647c; color: white; }
+        .back { color: #65e6b4; text-decoration: none; }
+        .flash { color: #65e6b4; }
+
+        .link-label {
+            display: block;
+            margin-top: 12px;
+            color: #65e6b4;
+        }
+
+        .linked-topic {
+            color: #65e6b4 !important;
+        }
+
+        @media(max-width: 550px) {
+            body { padding: 15px; }
+            .panel { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a class="back" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+    <h1>My Tasks 📚</h1>
+    <p class="subtitle">Plan your studies and complete your goals.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="panel">
+        <h2>➕ Add New Task</h2>
+
+        <form action="{{ url_for('add_task') }}" method="POST">
+
+            <input type="text" name="title"
+                   placeholder="Enter task title" maxlength="200" required>
+
+            <input type="text" name="subject"
+                   placeholder="Subject (e.g. Mathematics)">
+
+            <input type="text" name="topic"
+                   placeholder="Topic (e.g. Algebra)">
+
+            <label>Due Date</label>
+            <input type="date" name="due_date">
+
+            <label>Priority</label>
+            <select name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label class="link-label">
+                🔗 Syllabus Connection
+            </label>
+
+            <select name="link_to_syllabus">
+                <option value="yes" selected>
+                    Entire Syllabus Connected ✓
+                </option>
+                <option value="no">
+                    Don't Connect
+                </option>
+            </select>
+
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>📋 Your Tasks</h2>
+
+        {% if tasks %}
+
+            {% for task in tasks %}
+            <div class="task">
+
+                <div class="task-info">
+                    <h3 class="{% if task.completed %}completed{% endif %}">
+                        {{ task.title }}
+                    </h3>
+
+                    <p>Subject: {{ task.subject }}</p>
+                    <p>Topic: {{ task.topic or 'Not specified' }}</p>
+                    <p>Due: {{ task.due_date or 'No deadline' }}</p>
+                    <p>Priority: {{ task.priority }}</p>
+
+                    {% if task.link_to_syllabus %}
+                        <p class="linked-topic">
+                            🔗 Connected to Entire Syllabus
+                        </p>
+                    {% endif %}
+
+                    {% if task.completed %}
+                        <p>✅ Completed</p>
+                    {% else %}
+                        <p>⏳ Pending</p>
+                    {% endif %}
+                </div>
+
+                <div class="actions">
+
+                    <form action="{{ url_for('toggle_task', task_id=task.id) }}"
+                          method="POST">
+                        <button type="submit">
+                            {% if task.completed %}Undo{% else %}Complete{% endif %}
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('delete_task', task_id=task.id) }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete this task?');">
+                        <button class="delete" type="submit">Delete</button>
+                    </form>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <p class="subtitle">No tasks yet. Add your first task above!</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker | STUDORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tracker-page {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            color: white;
+        }
+
+        .tracker-card {
+            background: #151d32;
+            border: 1px solid #293653;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .total-time {
+            font-size: 42px;
+            font-weight: bold;
+            color: #65e6b4;
+            margin: 12px 0;
+        }
+
+        .tracker-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .tracker-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        .tracker-form input,
+        .tracker-form select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #354360;
+            background: #0d1425;
+            color: white;
+            font-size: 15px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .add-time-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #65e6b4;
+            color: #101827;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .session-item {
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 10px;
+            background: #0d1425;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .flash-message {
+            background: #203d36;
+            color: #80f0c5;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .back-link {
+            color: #65e6b4;
+            text-decoration: none;
+        }
+
+        @media(max-width: 550px) {
+            .tracker-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .total-time {
+                font-size: 34px;
+            }
+
+            .session-item {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="tracker-page">
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Study Tracker 📚</h1>
+    <p>Track your learning journey every day.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="tracker-card">
+        <p>Study Time on Selected Date</p>
+
+        <div class="total-time">
+            {{ "%02d"|format(total_seconds // 3600) }}h
+            {{ "%02d"|format((total_seconds % 3600) // 60) }}m
+        </div>
+
+        <form method="GET" action="{{ url_for('study') }}">
+            <label for="dateFilter">Select Date</label>
+
+            <input
+                type="date"
+                id="dateFilter"
+                name="date"
+                value="{{ selected_date }}"
+                onchange="this.form.submit()"
+            >
+        </form>
+    </div>
+
+    <div class="tracker-card">
+        <h2>＋ Add Study Time</h2>
+        <p>Enter the time you spent studying.</p>
+
+        <form
+            class="tracker-form"
+            method="POST"
+            action="{{ url_for('save_study_session') }}"
+        >
+
+            <div>
+                <label for="hours">Hours</label>
+                <input
+                    type="number"
+                    id="hours"
+                    name="hours"
+                    min="0"
+                    max="24"
+                    value="0"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="minutes">Minutes</label>
+                <input
+                    type="number"
+                    id="minutes"
+                    name="minutes"
+                    min="0"
+                    max="59"
+                    value="30"
+                    required
+                >
+            </div>
+
+            <div class="full-width">
+                <label for="study_date">Study Date</label>
+                <input
+                    type="date"
+                    id="study_date"
+                    name="study_date"
+                    value="{{ selected_date }}"
+                    required
+                >
+            </div>
+
+            <div class="full-width">
+                <label for="source">Study Source</label>
+
+                <select id="source" name="source">
+                    <option value="YouTube Lecture">YouTube Lecture</option>
+                    <option value="Online Course">Online Course</option>
+                    <option value="Self Study">Self Study</option>
+                    <option value="Coaching">Coaching</option>
+                    <option value="Books">Books</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="full-width">
+                <button type="submit" class="add-time-btn">
+                    + Add Study Time
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="tracker-card">
+        <h2>Study History</h2>
+
+        {% if sessions %}
+
+            {% for session in sessions %}
+
+                <div class="session-item">
+
+                    <div>
+                        <strong>{{ session.source }}</strong>
+                        <p>{{ session.study_date }}</p>
+                    </div>
+
+                    <strong>
+                        {{ session.duration_seconds // 3600 }}h
+                        {{ (session.duration_seconds % 3600) // 60 }}m
+                    </strong>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No study records for this date yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

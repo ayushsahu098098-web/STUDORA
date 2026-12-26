@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable | STUDORA</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #0d1425;
+            color: white;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 { color: #65e6b4; }
+
+        .subtitle, .meta {
+            color: #aab5ca;
+        }
+
+        .panel {
+            background: #151d32;
+            border: 1px solid #293653;
+            border-radius: 15px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border-radius: 8px;
+            border: 1px solid #394967;
+            background: #0d1425;
+            color: white;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            background: #65e6b4;
+            color: #102033;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .entry {
+            border: 1px solid #293653;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .entry h3 {
+            color: #65e6b4;
+            margin: 0 0 8px;
+        }
+
+        .delete {
+            background: #ff647c;
+            color: white;
+        }
+
+        .back {
+            color: #65e6b4;
+            text-decoration: none;
+        }
+
+        .flash { color: #65e6b4; }
+
+        @media(max-width: 550px) {
+            body { padding: 15px; }
+            .panel { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a class="back" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+    <h1>My Timetable 📅</h1>
+    <p class="subtitle">Create and manage your weekly study schedule.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="panel">
+        <h2>➕ Add Schedule</h2>
+
+        <form action="{{ url_for('add_timetable') }}" method="POST">
+
+            <label>Day</label>
+            <select name="day" required>
+                {% for day in days %}
+                    <option value="{{ day }}">{{ day }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="text" name="subject"
+                   placeholder="Subject (e.g. Mathematics)"
+                   maxlength="100" required>
+
+            <input type="text" name="topic"
+                   placeholder="Topic (e.g. Algebra)"
+                   maxlength="150">
+
+            <label>Start Time</label>
+            <input type="time" name="start_time" required>
+
+            <label>End Time</label>
+            <input type="time" name="end_time" required>
+
+            <button type="submit">Add to Timetable</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>📚 Weekly Schedule</h2>
+
+        {% for day in days %}
+
+            <h3 style="color:#65e6b4; margin-top:25px;">
+                {{ day }}
+            </h3>
+
+            {% set day_entries = entries | selectattr("day", "equalto", day) | list %}
+
+            {% if day_entries %}
+
+                {% for entry in day_entries %}
+                    <div class="entry">
+
+                        <h3>{{ entry.subject }}</h3>
+
+                        <p class="meta">
+                            Topic: {{ entry.topic or 'Not specified' }}
+                        </p>
+
+                        <p class="meta">
+                            Time: {{ entry.start_time }} – {{ entry.end_time }}
+                        </p>
+
+                        <form action="{{ url_for('delete_timetable', entry_id=entry.id) }}"
+                              method="POST"
+                              onsubmit="return confirm('Delete this schedule?');">
+                            <button class="delete" type="submit">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+                {% endfor %}
+
+            {% else %}
+                <p class="subtitle">No schedule added.</p>
+            {% endif %}
+
+        {% endfor %}
+    </div>
+
+</div>
+</body>
+</html>

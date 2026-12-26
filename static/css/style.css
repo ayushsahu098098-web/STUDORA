@@ -1,0 +1,507 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080d1c;
+    color: #ffffff;
+    font-family: "Segoe UI", sans-serif;
+    overflow-x: hidden;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span, .hero h1 span {
+    color: #8b9cff;
+}
+
+.tagline {
+    color: #9ba6c3;
+    font-size: 13px;
+}
+
+.hero {
+    min-height: 75vh;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.welcome {
+    color: #9baeff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.description {
+    color: #a8b1ca;
+    line-height: 1.8;
+    max-width: 450px;
+    margin-bottom: 35px;
+}
+
+button {
+    background: linear-gradient(120deg, #667cff, #9b76ff);
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #667cff55;
+}
+
+.hero-card {
+    width: 310px;
+    padding: 35px;
+    background: linear-gradient(145deg, #182440, #10172b);
+    border: 1px solid #35436a;
+    border-radius: 24px;
+    box-shadow: 0 20px 70px #0008;
+    animation: float 4s ease-in-out infinite;
+}
+
+.card-icon {
+    font-size: 40px;
+    color: #a5b4fc;
+    margin-bottom: 25px;
+}
+
+.hero-card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.hero-card p, .hero-card small {
+    color: #a8b1ca;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #303d60;
+    border-radius: 10px;
+    margin: 28px 0 15px;
+}
+
+.progress-bar div {
+    height: 100%;
+    width: 65%;
+    background: #8b9cff;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    color: #697590;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 22px 6%;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 55px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+}
+
+/* STUDORA AUTHENTICATION PAGES */
+
+.auth-body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #202b55 0%, transparent 55%),
+        #080d1c;
+    color: white;
+}
+
+.auth-logo {
+    display: inline-block;
+    margin: 30px 8%;
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.auth-logo span {
+    color: #8b9cff;
+}
+
+.auth-container {
+    min-height: 78vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    border: 1px solid #35436a;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #182440, #10172b);
+    box-shadow: 0 20px 70px #0008;
+}
+
+.auth-icon {
+    font-size: 35px;
+    color: #9baeff;
+    margin-bottom: 20px;
+}
+
+.auth-card h1 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.auth-description {
+    color: #a8b1ca;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 18px 0 9px;
+    font-size: 14px;
+    color: #cbd5f1;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 15px;
+    background: #0b1224;
+    border: 1px solid #35436a;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.auth-card input:focus {
+    border-color: #8b9cff;
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 28px;
+}
+
+.auth-switch {
+    text-align: center;
+    color: #a8b1ca;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.auth-switch a,
+.back-home {
+    color: #9baeff;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.flash-message {
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 9px;
+    background: #512b42;
+    color: #ffd5e5;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-logo {
+        margin: 25px 7%;
+    }
+}
+
+/* STUDORA DASHBOARD */
+
+.dashboard-body {
+    min-height: 100vh;
+    background: #080d1c;
+    color: white;
+}
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 8%;
+    border-bottom: 1px solid #25304c;
+}
+
+.dashboard-nav .auth-logo {
+    margin: 10px 0;
+}
+
+.logout-button {
+    background: #202b48;
+    border: 1px solid #35436a;
+    padding: 11px 20px;
+}
+
+.dashboard-main {
+    padding: 65px 8%;
+}
+
+.dashboard-main h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 18px 0;
+}
+
+.dashboard-main h1 span {
+    color: #8b9cff;
+}
+
+.dashboard-subtitle {
+    color: #a8b1ca;
+    margin-bottom: 45px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.study-card {
+    background: linear-gradient(145deg, #182440, #10172b);
+    border: 1px solid #35436a;
+    border-radius: 18px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.study-card:hover {
+    transform: translateY(-6px);
+    border-color: #8b9cff;
+}
+
+.study-card-icon {
+    font-size: 30px;
+    color: #9baeff;
+    margin-bottom: 20px;
+}
+
+.study-card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.study-card p {
+    color: #a8b1ca;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.study-card span {
+    font-size: 12px;
+    color: #9baeff;
+}
+
+@media (max-width: 850px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-main {
+        padding: 40px 6%;
+    }
+
+    .dashboard-nav {
+        padding: 12px 6%;
+    }
+}
+
+/* STUDORA STUDY TIMER */
+
+.timer-main {
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 25px;
+    text-align: center;
+}
+
+.timer-main h1 {
+    font-size: clamp(35px, 6vw, 55px);
+    margin: 18px 0;
+}
+
+.timer-card {
+    margin-top: 45px;
+    padding: 55px 25px;
+    border: 1px solid #35436a;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #182440, #10172b);
+    box-shadow: 0 20px 60px #0005;
+}
+
+.timer-status {
+    color: #a8b1ca;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #8b9cff;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.timer-display {
+    font-size: clamp(48px, 10vw, 85px);
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin: 35px 0 10px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-caption {
+    color: #8190b5;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.timer-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#pauseBtn {
+    background: #253456;
+}
+
+#finishBtn {
+    background: #263e39;
+}
+
+.timer-note {
+    color: #8190b5;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+.today-study {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    text-align: left;
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid #35436a;
+    border-radius: 18px;
+    background: #121c32;
+}
+
+.study-stat-icon {
+    font-size: 35px;
+    color: #9baeff;
+}
+
+.today-study p {
+    color: #a8b1ca;
+    margin-bottom: 8px;
+}
+
+.today-study h2 {
+    font-size: 27px;
+    color: #9baeff;
+    font-variant-numeric: tabular-nums;
+}
+
+@media(max-width: 500px) {
+    .timer-card {
+        padding: 40px 15px;
+    }
+
+    .timer-controls {
+        flex-direction: column;
+    }
+
+    .timer-controls button {
+        width: 100%;
+    }
+}

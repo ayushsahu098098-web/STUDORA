@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leaderboard | STUDORA</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #0d1425;
+    color: #eef2ff;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    color: #65e6b4;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back {
+    color: #65e6b4;
+    text-decoration: none;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #929db1;
+}
+
+.panel {
+    background: #151d32;
+    border: 1px solid #26334e;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.subtitle {
+    color: #929db1;
+    font-size: 13px;
+    margin-top: -5px;
+    margin-bottom: 25px;
+}
+
+.rank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    border-bottom: 1px solid #29334a;
+}
+
+.rank-row:last-child {
+    border-bottom: none;
+}
+
+.rank-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rank-number {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: #26334e;
+    color: #65e6b4;
+    font-weight: bold;
+}
+
+.username {
+    font-weight: bold;
+}
+
+.my-rank {
+    background: #1c3040;
+    border-radius: 12px;
+}
+
+.hours {
+    color: #65e6b4;
+    font-weight: bold;
+}
+
+.empty {
+    color: #929db1;
+    text-align: center;
+    padding: 25px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: #1c2940;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.stat-card small {
+    color: #929db1;
+}
+
+.stat-card h2 {
+    color: #65e6b4;
+    margin: 10px 0 0;
+    font-size: 28px;
+}
+
+.chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    height: 240px;
+    padding: 15px 5px 0;
+    border-bottom: 1px solid #34415b;
+}
+
+.bar-column {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.bar-value {
+    font-size: 11px;
+    color: #b7c4d9;
+    margin-bottom: 7px;
+}
+
+.bar {
+    width: min(42px, 80%);
+    min-height: 3px;
+    background: #65e6b4;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.3s ease;
+}
+
+.bar-day {
+    color: #929db1;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.weekly-row {
+    margin-bottom: 23px;
+}
+
+.weekly-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    gap: 10px;
+}
+
+.weekly-info span:first-child {
+    font-weight: bold;
+}
+
+.weekly-info span:last-child {
+    color: #65e6b4;
+    font-weight: bold;
+}
+
+.progress-track {
+    height: 10px;
+    background: #293650;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #65e6b4;
+    border-radius: 20px;
+}
+
+@media(max-width: 650px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart {
+        height: 190px;
+        gap: 5px;
+    }
+
+    .bar-value {
+        font-size: 9px;
+    }
+
+    .bar-day {
+        font-size: 10px;
+    }
+
+    .rank-row {
+        padding: 13px 5px;
+    }
+}
+.bar-progress {
+    width: min(42px, 80%);
+    height: 100%;
+    min-height: 3px;
+    accent-color: #65e6b4;
+    background: #293650;
+    border: none;
+    border-radius: 8px 8px 0 0;
+}
+
+.friend-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    accent-color: #65e6b4;
+    background: #293650;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.friend-progress::-webkit-progress-bar {
+    background: #293650;
+    border-radius: 20px;
+}
+
+.friend-progress::-webkit-progress-value {
+    background: #65e6b4;
+    border-radius: 20px;
+}
+
+.friend-progress::-moz-progress-bar {
+    background: #65e6b4;
+    border-radius: 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <a href="{{ url_for('dashboard') }}" class="logo">STUDORA.</a>
+        <a href="{{ url_for('dashboard') }}" class="back">← Dashboard</a>
+    </div>
+
+    <div class="heading">
+
+        <h1>Leaderboard & Analytics</h1>
+
+        <p>
+            Track your progress and compare your study hours with friends.
+        </p>
+
+    </div>
+
+
+    <!-- DAILY LEADERBOARD -->
+    <section class="panel">
+
+        <h2>🏆 Today's Leaderboard</h2>
+
+        <p class="subtitle">
+            Daily study rankings · {{ today }}
+        </p>
+
+        {% if results %}
+
+            {% for result in results %}
+
+                <div class="rank-row
+                    {% if result.username == current_user.username %}my-rank{% endif %}">
+
+                    <div class="rank-left">
+
+                        <div class="rank-number">
+                            {{ loop.index }}
+                        </div>
+
+                        <div class="username">
+                            {{ result.username }}
+
+                            {% if result.username == current_user.username %}
+                                <small style="color:#65e6b4;">(You)</small>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                    <div class="hours">
+
+                        {% set total = result.total_seconds or 0 %}
+
+                        {{ total // 3600 }}h
+                        {{ (total % 3600) // 60 }}m
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No study sessions recorded today.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- WEEKLY PERSONAL GRAPH -->
+    <section class="panel">
+
+        <h2>📈 My Weekly Study Progress</h2>
+
+        <p class="subtitle">
+            {{ week_start }} – {{ week_end }}
+        </p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <small>Total Study Time This Week</small>
+
+                <h2>
+                    {{ (personal_week_seconds // 3600) }}h
+                    {{ ((personal_week_seconds % 3600) // 60) }}m
+                </h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <small>Study Days This Week</small>
+
+                <h2>
+                    {{ personal_daily_hours | select("gt", 0) | list | length }}/7
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="chart">
+
+            {% for label in week_labels %}
+
+                {% set hours = personal_daily_hours[loop.index0] %}
+
+                <div class="bar-column">
+
+                    <div class="bar-value">
+                        {{ hours }}h
+                    </div>
+<progress
+    class="bar-progress"
+    value="{{ hours }}"
+    max="24"
+    title="{{ hours }} hours"
+></progress>
+                    <div class="bar-day">
+                        {{ label }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FRIENDS WEEKLY COMPARISON -->
+    <section class="panel">
+
+        <h2>👥 Friends Weekly Comparison</h2>
+
+        <p class="subtitle">
+            Total study hours of all registered members this week.
+        </p>
+
+        {% if weekly_ranking %}
+
+            {% for member in weekly_ranking %}
+
+                <div class="weekly-row">
+
+                    <div class="weekly-info">
+
+                        <span>
+                            {{ member.rank }}. {{ member.username }}
+
+                            {% if member.username == current_user.username %}
+                                (You)
+                            {% endif %}
+                        </span>
+
+                        <span>
+                            {{ member.hours }} hours
+                        </span>
+
+                    </div>
+
+                    <div class="progress-track">
+<progress
+    class="friend-progress"
+    value="{{ member.hours }}"
+    max="{{ max_weekly_hours }}"
+></progress>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No weekly study data available.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <p style="text-align:center;color:#929db1;margin-top:30px;font-size:13px;">
+        STUDORA · Keep growing.
+    </p>
+
+</div>
+
+</body>
+</html>
