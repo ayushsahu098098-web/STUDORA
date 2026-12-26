@@ -1,1 +1,7 @@
-flask
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+SQLAlchemy
+gunicorn
+psycopg[binary]
